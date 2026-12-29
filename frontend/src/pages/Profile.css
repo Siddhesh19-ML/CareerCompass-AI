@@ -1,0 +1,1162 @@
+/* =========================================================
+   CAREERCOMPASS AI — PROFILE PAGE
+   ========================================================= */
+
+.profile-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(79, 70, 229, 0.18),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      rgba(6, 182, 212, 0.12),
+      transparent 30%
+    ),
+    #030817;
+
+  color: #f8fafc;
+  padding-bottom: 70px;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.profile-header {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 24px 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.profile-header h1 {
+  margin: 0;
+
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+
+  color: #f8fafc;
+}
+
+.profile-header p {
+  margin: 5px 0 0;
+
+  color: #64748b;
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   CONTAINER
+   ========================================================= */
+
+.profile-container {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding-top: 48px;
+}
+
+
+/* =========================================================
+   INTRO
+   ========================================================= */
+
+.profile-intro {
+  margin-bottom: 32px;
+}
+
+.profile-intro .eyebrow {
+  margin: 0 0 10px;
+
+  color: #22d3ee;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.profile-intro h2 {
+  margin: 0;
+
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+
+  color: #f8fafc;
+}
+
+.profile-intro > p:last-child {
+  max-width: 720px;
+
+  margin: 14px 0 0;
+
+  color: #71809a;
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   PROFILE SECTIONS
+   ========================================================= */
+
+.profile-section {
+  margin-bottom: 22px;
+
+  padding: 28px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(15, 23, 42, 0.92),
+      rgba(8, 15, 30, 0.88)
+    );
+
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 18px;
+
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.22);
+
+  backdrop-filter: blur(14px);
+}
+
+
+/* =========================================================
+   SECTION HEADING
+   ========================================================= */
+
+.section-heading {
+  margin-bottom: 24px;
+}
+
+.section-heading h3 {
+  margin: 0;
+
+  color: #f8fafc;
+
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.section-heading p {
+  margin: 6px 0 0;
+
+  color: #64748b;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   ACADEMIC / NUMBER GRID
+   ========================================================= */
+
+.number-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.profile-number-field {
+  min-width: 0;
+}
+
+.profile-number-field label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #a8b4c7;
+
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.profile-number-field input,
+.profile-number-field select,
+.career-select {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 11px 12px;
+
+  background: #0d1629;
+
+  border: 1px solid #26344b;
+  border-radius: 9px;
+
+  color: #e2e8f0;
+
+  font-size: 13px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.profile-number-field input:focus,
+.profile-number-field select:focus,
+.career-select:focus {
+  border-color: #22d3ee;
+
+  background: #101b31;
+
+  box-shadow:
+    0 0 0 3px rgba(34, 211, 238, 0.08);
+}
+
+.profile-number-field input::placeholder {
+  color: #475569;
+}
+
+
+/* =========================================================
+   SELECT
+   ========================================================= */
+
+.profile-number-field select,
+.career-select {
+  cursor: pointer;
+}
+
+.profile-number-field select option,
+.career-select option {
+  background: #0b1220;
+  color: #f8fafc;
+}
+
+
+/* =========================================================
+   TECHNICAL SKILLS
+   ========================================================= */
+
+.skill-group {
+  margin-top: 28px;
+}
+
+.skill-group:first-of-type {
+  margin-top: 0;
+}
+
+.skill-group h4 {
+  margin: 0 0 14px;
+
+  color: #94a3b8;
+
+  font-size: 11px;
+  font-weight: 750;
+
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.skills-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+
+/* =========================================================
+   SKILL FIELD
+   ========================================================= */
+
+.profile-field {
+  padding: 12px 13px;
+
+  background: rgba(15, 23, 42, 0.72);
+
+  border: 1px solid rgba(71, 85, 105, 0.35);
+
+  border-radius: 10px;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.profile-field:hover {
+  background: rgba(20, 31, 52, 0.9);
+
+  border-color: rgba(34, 211, 238, 0.25);
+
+  transform: translateY(-1px);
+}
+
+.profile-field-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 9px;
+}
+
+.profile-field-header label {
+  color: #b7c2d4;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.profile-field-header span {
+  min-width: 18px;
+
+  color: #22d3ee;
+
+  font-size: 11px;
+  font-weight: 750;
+
+  text-align: right;
+}
+
+
+/* =========================================================
+   RANGE SLIDER
+   ========================================================= */
+
+.profile-field input[type="range"] {
+  width: 100%;
+  height: 4px;
+
+  margin: 0;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  background: #26344b;
+
+  border-radius: 10px;
+
+  outline: none;
+
+  cursor: pointer;
+}
+
+.profile-field input[type="range"]::-webkit-slider-thumb {
+  width: 10px;
+  height: 10px;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  background: #22d3ee;
+
+  border: 2px solid #07111f;
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 2px rgba(34, 211, 238, 0.15);
+
+  cursor: pointer;
+}
+
+.profile-field input[type="range"]::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+
+  background: #22d3ee;
+
+  border: 2px solid #07111f;
+  border-radius: 50%;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   CAREER GOAL
+   ========================================================= */
+
+.career-select {
+  max-width: 430px;
+
+  padding: 13px 14px;
+
+  font-weight: 550;
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.primary-button,
+.secondary-button {
+  border-radius: 9px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.primary-button {
+  border: none;
+
+  padding: 13px 20px;
+
+  background:
+    linear-gradient(
+      100deg,
+      #4f46e5,
+      #06b6d4
+    );
+
+  color: #ffffff;
+
+  box-shadow:
+    0 8px 25px rgba(37, 99, 235, 0.22);
+}
+
+.primary-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 32px rgba(37, 99, 235, 0.32);
+}
+
+.primary-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.primary-button:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   SECONDARY BUTTON
+   ========================================================= */
+
+.secondary-button {
+  padding: 10px 16px;
+
+  background: rgba(15, 23, 42, 0.55);
+
+  border: 1px solid rgba(148, 163, 184, 0.18);
+
+  color: #cbd5e1;
+}
+
+.secondary-button:hover {
+  border-color: rgba(34, 211, 238, 0.4);
+
+  color: #ffffff;
+
+  background: rgba(15, 23, 42, 0.9);
+}
+
+
+/* =========================================================
+   SUBMIT AREA
+   ========================================================= */
+
+.profile-submit {
+  display: flex;
+
+  justify-content: flex-end;
+
+  margin-top: 28px;
+}
+
+
+/* =========================================================
+   SUCCESS / ERROR
+   ========================================================= */
+
+.success-message,
+.error-message {
+  margin-bottom: 18px;
+
+  padding: 13px 15px;
+
+  border-radius: 10px;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.success-message {
+  background: rgba(16, 185, 129, 0.08);
+
+  border: 1px solid rgba(16, 185, 129, 0.25);
+
+  color: #6ee7b7;
+}
+
+.error-message {
+  background: rgba(239, 68, 68, 0.08);
+
+  border: 1px solid rgba(239, 68, 68, 0.25);
+
+  color: #fca5a5;
+}
+
+
+/* =========================================================
+   LOADING
+   ========================================================= */
+
+.app-loading {
+  min-height: 100vh;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #030817;
+
+  color: #f8fafc;
+}
+
+.loading-content {
+  text-align: center;
+}
+
+.loading-content h2 {
+  margin: 18px 0 5px;
+
+  font-size: 20px;
+}
+
+.loading-content p {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 13px;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+
+  margin: 0 auto;
+
+  border: 3px solid rgba(148, 163, 184, 0.15);
+
+  border-top-color: #22d3ee;
+
+  border-radius: 50%;
+
+  animation: profile-spin 0.8s linear infinite;
+}
+
+@keyframes profile-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .number-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .skills-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 640px) {
+  .profile-header,
+  .profile-container {
+    width: min(100% - 28px, 1180px);
+  }
+
+  .profile-header {
+    padding: 18px 0;
+  }
+
+  .profile-header h1 {
+    font-size: 18px;
+  }
+
+  .profile-header p {
+    display: none;
+  }
+
+  .profile-container {
+    padding-top: 32px;
+  }
+
+  .profile-intro h2 {
+    font-size: 30px;
+  }
+
+  .profile-section {
+    padding: 20px 16px;
+
+    border-radius: 14px;
+  }
+
+  .number-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-submit {
+    justify-content: stretch;
+  }
+
+  .primary-button {
+    width: 100%;
+  }
+
+  .secondary-button {
+    padding: 9px 12px;
+  }
+
+  .career-select {
+    max-width: 100%;
+  }
+}
+
+/* =========================================================
+   PROFILE TOP HEADER OVERRIDE
+   ========================================================= */
+
+.profile-page .profile-header {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 18px max(24px, calc((100% - 1180px) / 2));
+
+  background: rgba(3, 8, 23, 0.92);
+
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+
+  color: #f8fafc;
+}
+
+.profile-page .profile-header h1 {
+  color: #f8fafc;
+}
+
+.profile-page .profile-header p {
+  color: #64748b;
+}
+
+.profile-page .profile-header button,
+.profile-page .profile-header a {
+  color: #cbd5e1;
+
+  background: rgba(15, 23, 42, 0.7);
+
+  border: 1px solid rgba(148, 163, 184, 0.2);
+
+  border-radius: 8px;
+
+  padding: 9px 15px;
+
+  text-decoration: none;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.profile-page .profile-header button:hover,
+.profile-page .profile-header a:hover {
+  background: rgba(30, 41, 59, 0.9);
+
+  border-color: rgba(34, 211, 238, 0.35);
+
+  color: #ffffff;
+}
+
+/* =========================================================
+   NUMBER INPUTS — CLEAN SPINNER
+   ========================================================= */
+
+.profile-page input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.profile-page input[type="number"]::-webkit-outer-spin-button,
+.profile-page input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Keep the field consistent with the other profile inputs */
+.profile-page input[type="number"] {
+  width: 100%;
+  box-sizing: border-box;
+
+  min-height: 44px;
+
+  padding: 11px 13px;
+
+  background: #0d1629;
+
+  border: 1px solid #26344b;
+  border-radius: 9px;
+
+  color: #e2e8f0;
+
+  font-size: 13px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.profile-page input[type="number"]:hover {
+  border-color: #334155;
+}
+
+.profile-page input[type="number"]:focus {
+  border-color: #22d3ee;
+
+  background: #101b31;
+
+  box-shadow:
+    0 0 0 3px rgba(34, 211, 238, 0.08);
+}
+
+/* =========================================================
+   RESUME UPLOAD — CAREERCOMPASS DARK STYLE
+   ========================================================= */
+
+.profile-page .resume-upload,
+.profile-page .resume-section {
+  width: 100%;
+}
+
+/* Upload box */
+.profile-page .resume-upload-container,
+.profile-page .resume-dropzone,
+.profile-page .upload-box {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(15, 23, 42, 0.95),
+      rgba(10, 18, 34, 0.9)
+    ) !important;
+
+  border: 1px dashed rgba(34, 211, 238, 0.45) !important;
+
+  border-radius: 14px !important;
+
+  color: #f8fafc;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.profile-page .resume-upload-container:hover,
+.profile-page .resume-dropzone:hover,
+.profile-page .upload-box:hover {
+  border-color: rgba(34, 211, 238, 0.75) !important;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(17, 29, 50, 0.98),
+      rgba(11, 22, 40, 0.95)
+    ) !important;
+
+  box-shadow:
+    0 0 35px rgba(34, 211, 238, 0.06);
+
+  transform: translateY(-1px);
+}
+
+
+/* Upload icon */
+.profile-page .upload-icon {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(79, 70, 229, 0.25),
+      rgba(6, 182, 212, 0.2)
+    ) !important;
+
+  color: #67e8f9;
+}
+
+
+/* Upload heading */
+.profile-page .resume-upload-container h3,
+.profile-page .resume-dropzone h3,
+.profile-page .upload-box h3 {
+  color: #f8fafc !important;
+}
+
+
+/* Supporting text */
+.profile-page .resume-upload-container p,
+.profile-page .resume-dropzone p,
+.profile-page .upload-box p {
+  color: #71809a !important;
+}
+
+
+/* Choose PDF button */
+.profile-page .resume-upload-container button,
+.profile-page .resume-dropzone button,
+.profile-page .upload-box button {
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.profile-page .resume-upload-container button:hover,
+.profile-page .resume-dropzone button:hover,
+.profile-page .upload-box button:hover {
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   SUCCESS STATE
+   ========================================================= */
+
+.profile-page .upload-success {
+  margin-top: 14px;
+
+  padding: 11px 13px;
+
+  border-radius: 9px;
+
+  background: rgba(16, 185, 129, 0.08);
+
+  border: 1px solid rgba(16, 185, 129, 0.25);
+
+  color: #6ee7b7;
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   ANALYZE BUTTON
+   ========================================================= */
+
+.profile-page .upload-analyze-button {
+  margin-top: 14px;
+
+  border: none;
+
+  border-radius: 9px;
+
+  padding: 11px 18px;
+
+  background:
+    linear-gradient(
+      100deg,
+      #4f46e5,
+      #06b6d4
+    );
+
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 22px rgba(37, 99, 235, 0.2);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.profile-page .upload-analyze-button:hover {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 12px 28px rgba(37, 99, 235, 0.3);
+}
+
+
+/* =========================================================
+   FILE NAME
+   ========================================================= */
+
+.profile-page .selected-file {
+  color: #cbd5e1;
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   SAVE PROFILE AREA
+   ========================================================= */
+
+.profile-page .profile-submit {
+  padding-top: 6px;
+  padding-bottom: 10px;
+}
+
+.profile-page .profile-submit .primary-button {
+  min-width: 190px;
+}
+
+/* =========================================================
+   NUMBER INPUT - HIDE BROWSER SPINNERS
+   ========================================================= */
+
+.profile-number-field input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.profile-number-field input[type="number"]::-webkit-inner-spin-button,
+.profile-number-field input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* =========================================================
+   PROFILE LOADING SCREEN
+========================================================= */
+
+.app-loading {
+  min-height: 100vh;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(79, 70, 229, 0.18),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(6, 182, 212, 0.12),
+      transparent 35%
+    ),
+    #020617;
+
+  color: #f8fafc;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+}
+
+/* Loading spinner */
+
+.loading-spinner {
+  width: 52px;
+  height: 52px;
+
+  margin-bottom: 26px;
+
+  border-radius: 50%;
+
+  border: 4px solid rgba(148, 163, 184, 0.18);
+
+  border-top-color: #22d3ee;
+  border-right-color: #4f46e5;
+
+  animation: profile-spinner 0.85s linear infinite;
+
+  box-shadow:
+    0 0 25px rgba(34, 211, 238, 0.12);
+}
+
+/* Title */
+
+.loading-content h2 {
+  margin: 0;
+
+  color: #f8fafc;
+
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+/* Subtitle */
+
+.loading-content p {
+  margin: 10px 0 0;
+
+  color: #64748b;
+
+  font-size: 14px;
+}
+
+/* Spinner animation */
+
+@keyframes profile-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   CAREER PROFILE LOADING SCREEN
+========================================================= */
+
+.app-loading {
+  position: fixed !important;
+  inset: 0 !important;
+
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(79, 70, 229, 0.20),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 80% 75%,
+      rgba(6, 182, 212, 0.14),
+      transparent 35%
+    ),
+    #020617 !important;
+
+  color: #f8fafc !important;
+
+  z-index: 99999 !important;
+}
+
+.app-loading .loading-content {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  text-align: center !important;
+
+  color: #f8fafc !important;
+}
+
+/* Spinner */
+
+.app-loading .loading-spinner {
+  width: 54px !important;
+  height: 54px !important;
+
+  margin-bottom: 26px !important;
+
+  border-radius: 50% !important;
+
+  border: 4px solid rgba(148, 163, 184, 0.18) !important;
+
+  border-top-color: #22d3ee !important;
+  border-right-color: #4f46e5 !important;
+
+  animation: career-loading-spin 0.85s linear infinite !important;
+
+  box-shadow:
+    0 0 25px rgba(34, 211, 238, 0.18) !important;
+
+  box-sizing: border-box !important;
+}
+
+/* CareerCompass AI */
+
+.app-loading .loading-content h2 {
+  margin: 0 !important;
+
+  color: #f8fafc !important;
+
+  font-size: 28px !important;
+  font-weight: 750 !important;
+
+  line-height: 1.2 !important;
+
+  letter-spacing: -0.5px !important;
+}
+
+/* Loading text */
+
+.app-loading .loading-content p {
+  margin: 10px 0 0 !important;
+
+  color: #94a3b8 !important;
+
+  font-size: 14px !important;
+
+  line-height: 1.5 !important;
+}
+
+/* Animation */
+
+@keyframes career-loading-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}

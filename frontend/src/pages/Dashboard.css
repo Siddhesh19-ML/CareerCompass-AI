@@ -1,0 +1,1623 @@
+/* =========================================================
+   CAREERCOMPASS AI
+   DASHBOARD
+   ========================================================= */
+
+.dashboard-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(79, 70, 229, 0.18),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(6, 182, 212, 0.10),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #050816 0%,
+      #080d20 45%,
+      #03111d 100%
+    );
+
+  color: #f8fafc;
+  padding-bottom: 70px;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.dashboard-header {
+  width: 100%;
+  box-sizing: border-box;
+
+  min-height: 78px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 18px 6%;
+
+  background: rgba(5, 8, 22, 0.78);
+
+  border-bottom: 1px solid rgba(148, 163, 184, 0.10);
+
+  backdrop-filter: blur(18px);
+
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+
+  font-size: 22px;
+  font-weight: 800;
+
+  letter-spacing: -0.4px;
+
+  color: #f8fafc;
+}
+
+.dashboard-header p {
+  margin: 5px 0 0;
+
+  color: #71809a;
+
+  font-size: 12px;
+}
+
+.dashboard-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.dashboard-page .secondary-button {
+  min-height: 38px;
+
+  padding: 0 15px;
+
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 9px;
+
+  background: rgba(15, 23, 42, 0.65);
+
+  color: #cbd5e1;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.dashboard-page .secondary-button:hover {
+  background: rgba(30, 41, 59, 0.85);
+
+  border-color: rgba(34, 211, 238, 0.35);
+
+  color: #f8fafc;
+
+  transform: translateY(-1px);
+}
+
+.dashboard-page .primary-button {
+  border: none;
+  border-radius: 10px;
+
+  padding: 13px 20px;
+
+  background:
+    linear-gradient(
+      100deg,
+      #4f46e5,
+      #2563eb 48%,
+      #06b6d4
+    );
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 30px rgba(37, 99, 235, 0.20);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.dashboard-page .primary-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 14px 35px rgba(37, 99, 235, 0.30);
+}
+
+.dashboard-page .primary-button:disabled,
+.dashboard-page .secondary-button:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+   ========================================================= */
+
+.analysis-container {
+  width: min(1180px, 90%);
+
+  margin: 0 auto;
+
+  padding-top: 58px;
+}
+
+
+/* =========================================================
+   INTRO
+   ========================================================= */
+
+.analysis-intro {
+  margin-bottom: 35px;
+}
+
+.analysis-intro .eyebrow {
+  margin: 0 0 10px;
+
+  color: #22d3ee;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.analysis-intro h2 {
+  margin: 0;
+
+  color: #f8fafc;
+
+  font-size: clamp(32px, 4vw, 48px);
+
+  font-weight: 800;
+
+  letter-spacing: -1.5px;
+
+  line-height: 1.05;
+}
+
+.analysis-intro > p:not(.eyebrow) {
+  margin: 13px 0 0;
+
+  max-width: 650px;
+
+  color: #7887a2;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   ERROR MESSAGE
+   ========================================================= */
+
+.dashboard-page .error-message {
+  margin-bottom: 25px;
+
+  padding: 14px 16px;
+
+  border: 1px solid rgba(248, 113, 113, 0.25);
+
+  border-radius: 10px;
+
+  background: rgba(127, 29, 29, 0.15);
+
+  color: #fca5a5;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   BEFORE ANALYSIS
+   ========================================================= */
+
+.analysis-start-card {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 30px;
+
+  padding: 30px;
+
+  margin-bottom: 30px;
+
+  border: 1px solid rgba(148, 163, 184, 0.13);
+
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(15, 23, 42, 0.88),
+      rgba(8, 16, 31, 0.88)
+    );
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.16);
+}
+
+.analysis-start-card h3 {
+  margin: 0;
+
+  font-size: 20px;
+
+  color: #f8fafc;
+}
+
+.analysis-start-card p {
+  margin: 8px 0 0;
+
+  max-width: 620px;
+
+  color: #71809a;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+.analyze-button {
+  flex-shrink: 0;
+
+  min-width: 175px;
+}
+
+
+/* =========================================================
+   TOP METRIC CARDS
+   ========================================================= */
+
+.analysis-top-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 16px;
+
+  margin-bottom: 20px;
+}
+
+.analysis-card {
+  position: relative;
+
+  min-height: 190px;
+
+  padding: 24px;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(148, 163, 184, 0.14);
+
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(15, 23, 42, 0.92),
+      rgba(8, 16, 31, 0.90)
+    );
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.14);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.analysis-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: -70px;
+  right: -70px;
+
+  width: 150px;
+  height: 150px;
+
+  border-radius: 50%;
+
+  background: rgba(34, 211, 238, 0.07);
+
+  filter: blur(25px);
+
+  pointer-events: none;
+}
+
+.analysis-card:hover {
+  transform: translateY(-3px);
+
+  border-color: rgba(34, 211, 238, 0.24);
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.22);
+}
+
+.card-label {
+  margin: 0;
+
+  color: #71809a;
+
+  font-size: 11px;
+
+  font-weight: 750;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1px;
+}
+
+.analysis-card h3 {
+  margin: 13px 0 7px;
+
+  color: #f8fafc;
+
+  font-size: 22px;
+
+  font-weight: 800;
+
+  line-height: 1.2;
+}
+
+.card-description {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 12px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   METRIC ROW
+   ========================================================= */
+
+.metric-row {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-top: 24px;
+}
+
+.metric-row span {
+  color: #7f8da5;
+
+  font-size: 11px;
+}
+
+.metric-row strong {
+  color: #67e8f9;
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+
+.progress-track {
+  width: 100%;
+
+  height: 6px;
+
+  margin-top: 9px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: #172238;
+}
+
+.progress-fill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  transition: width 0.7s ease;
+}
+
+.progress-fill.blue {
+  background:
+    linear-gradient(
+      90deg,
+      #4f46e5,
+      #06b6d4
+    );
+
+  box-shadow:
+    0 0 12px rgba(34, 211, 238, 0.25);
+}
+
+.progress-fill.orange {
+  background:
+    linear-gradient(
+      90deg,
+      #f97316,
+      #facc15
+    );
+}
+
+
+/* =========================================================
+   ALIGNMENT STATES
+   ========================================================= */
+
+.alignment-strong,
+.alignment-excellent {
+  color: #34d399 !important;
+}
+
+.alignment-moderate,
+.alignment-medium {
+  color: #fbbf24 !important;
+}
+
+.alignment-weak,
+.alignment-low {
+  color: #fb7185 !important;
+}
+
+
+/* =========================================================
+   TWO COLUMN SECTIONS
+   ========================================================= */
+
+.analysis-two-column {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+
+  margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   PANELS
+   ========================================================= */
+
+.analysis-panel {
+  padding: 26px;
+
+  box-sizing: border-box;
+
+  border: 1px solid rgba(148, 163, 184, 0.13);
+
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(13, 22, 40, 0.94),
+      rgba(7, 16, 30, 0.94)
+    );
+
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.13);
+}
+
+.analysis-panel h3 {
+  margin: 0;
+
+  color: #f8fafc;
+
+  font-size: 17px;
+
+  font-weight: 750;
+}
+
+.panel-description {
+  margin: 7px 0 22px;
+
+  color: #71809a;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   CAREER LIST
+   ========================================================= */
+
+.career-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 17px;
+}
+
+.career-item {
+  padding: 5px 0;
+}
+
+.career-item-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  color: #cbd5e1;
+
+  font-size: 12px;
+}
+
+.career-item-header strong {
+  color: #67e8f9;
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   SKILL GAP
+   ========================================================= */
+
+.skill-gap-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.skill-gap {
+  padding: 13px;
+
+  border: 1px solid rgba(148, 163, 184, 0.11);
+
+  border-radius: 10px;
+
+  background: rgba(15, 23, 42, 0.55);
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.skill-gap:hover {
+  border-color: rgba(34, 211, 238, 0.24);
+
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.skill-gap-name {
+  color: #e2e8f0;
+
+  font-size: 12px;
+
+  font-weight: 700;
+}
+
+.skill-gap-details {
+  margin-top: 6px;
+
+  color: #64748b;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   SHAP FACTORS
+   ========================================================= */
+
+.factor-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.factor {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 13px 14px;
+
+  border-radius: 10px;
+
+  border: 1px solid rgba(148, 163, 184, 0.10);
+
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.factor > div {
+  min-width: 0;
+}
+
+.factor strong {
+  display: block;
+
+  color: #e2e8f0;
+
+  font-size: 12px;
+}
+
+.factor span {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #64748b;
+
+  font-size: 10px;
+}
+
+.positive-factor > strong:last-child {
+  color: #34d399;
+}
+
+.negative-factor > strong:last-child {
+  color: #fb7185;
+}
+
+
+/* =========================================================
+   PERSONALIZED ROADMAP
+   ========================================================= */
+
+.roadmap-panel {
+  position: relative;
+
+  margin-bottom: 28px;
+
+  padding: 30px;
+
+  border: 1px solid rgba(148, 163, 184, 0.13);
+
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(13, 22, 40, 0.96),
+      rgba(7, 16, 31, 0.96)
+    );
+
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.18);
+}
+
+
+/* =========================================================
+   ROADMAP HEADER
+   ========================================================= */
+
+.roadmap-heading {
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  gap: 25px;
+
+  margin-bottom: 28px;
+}
+
+.roadmap-heading h3 {
+  margin: 0;
+
+  color: #f8fafc;
+
+  font-size: 19px;
+
+  font-weight: 800;
+
+  letter-spacing: -0.3px;
+}
+
+.roadmap-heading .panel-description {
+  margin: 7px 0 0;
+
+  color: #71809a;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+.roadmap-duration {
+  flex-shrink: 0;
+
+  padding: 9px 14px;
+
+  border: 1px solid rgba(34, 211, 238, 0.25);
+
+  border-radius: 10px;
+
+  background:
+    rgba(34, 211, 238, 0.06);
+
+  color: #67e8f9;
+
+  font-size: 11px;
+
+  font-weight: 750;
+
+  white-space: nowrap;
+
+  box-shadow:
+    0 0 20px rgba(34, 211, 238, 0.04);
+}
+
+
+/* =========================================================
+   MONTH GRID
+   ========================================================= */
+
+.roadmap-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+
+/* =========================================================
+   MONTH CARD
+   ========================================================= */
+
+.roadmap-month {
+  position: relative;
+
+  padding: 20px;
+
+  border: 1px solid rgba(148, 163, 184, 0.13);
+
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(15, 25, 45, 0.85),
+      rgba(8, 17, 32, 0.90)
+    );
+
+  overflow: hidden;
+
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.roadmap-month::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #4f46e5,
+      #22d3ee
+    );
+
+  opacity: 0.75;
+}
+
+.roadmap-month:hover {
+  transform: translateY(-2px);
+
+  border-color:
+    rgba(34, 211, 238, 0.25);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(17, 30, 53, 0.95),
+      rgba(8, 20, 38, 0.95)
+    );
+}
+
+
+/* =========================================================
+   MONTH TITLE
+   ========================================================= */
+
+.roadmap-month h4 {
+  margin: 0 0 17px;
+
+  color: #22d3ee;
+
+  font-size: 12px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.2px;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   ROADMAP SKILL CARD
+   IMPORTANT:
+   Strong specificity prevents old/global CSS
+   from turning these cards white.
+   ========================================================= */
+
+.dashboard-page .roadmap-month .roadmap-skill {
+  display: block;
+
+  box-sizing: border-box;
+
+  width: 100%;
+
+  padding: 14px 15px;
+
+  margin: 0 0 9px;
+
+  background:
+    rgba(10, 20, 38, 0.75) !important;
+
+  border: 1px solid
+    rgba(148, 163, 184, 0.11) !important;
+
+  border-radius: 10px;
+
+  color: #e2e8f0;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.dashboard-page .roadmap-month .roadmap-skill:last-child {
+  margin-bottom: 0;
+}
+
+.dashboard-page .roadmap-month .roadmap-skill:hover {
+  background:
+    rgba(17, 32, 55, 0.95) !important;
+
+  border-color:
+    rgba(34, 211, 238, 0.20) !important;
+
+  transform: translateX(2px);
+}
+
+
+/* =========================================================
+   SKILL NAME
+   ========================================================= */
+
+.dashboard-page .roadmap-month .roadmap-skill strong {
+  display: block;
+
+  margin: 0;
+
+  color: #f1f5f9 !important;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   SKILL DETAILS
+   ========================================================= */
+
+.dashboard-page .roadmap-month .roadmap-skill span {
+  display: block;
+
+  margin-top: 7px;
+
+  color: #71809a !important;
+
+  font-size: 10px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   ROADMAP EMPTY STATE
+   ========================================================= */
+
+.roadmap-month:empty {
+  display: none;
+}
+
+
+/* =========================================================
+   RE-ANALYZE
+   ========================================================= */
+
+.reanalyze-container {
+  display: flex;
+
+  justify-content: center;
+
+  padding: 5px 0 20px;
+}
+
+.reanalyze-container .secondary-button {
+  min-width: 225px;
+
+  min-height: 45px;
+
+  border-radius: 10px;
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   ROADMAP RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 780px) {
+
+  .roadmap-panel {
+    padding: 22px;
+  }
+
+  .roadmap-heading {
+    flex-direction: column;
+  }
+
+  .roadmap-duration {
+    align-self: flex-start;
+  }
+
+  .roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@media (max-width: 520px) {
+
+  .roadmap-panel {
+    padding: 18px;
+  }
+
+  .roadmap-heading h3 {
+    font-size: 17px;
+  }
+
+  .roadmap-month {
+    padding: 16px;
+  }
+}
+
+/* =========================================================
+   RE-ANALYZE
+   ========================================================= */
+
+.reanalyze-container {
+  display: flex;
+
+  justify-content: center;
+
+  padding-top: 10px;
+}
+
+.reanalyze-container .secondary-button {
+  min-width: 180px;
+}
+
+
+/* =========================================================
+   LOADING SCREEN
+   ========================================================= */
+
+.app-loading {
+  min-height: 100vh;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(79, 70, 229, 0.14),
+      transparent 35%
+    ),
+    #050816;
+
+  color: #f8fafc;
+}
+
+.loading-content {
+  text-align: center;
+}
+
+.loading-content h2 {
+  margin: 20px 0 6px;
+
+  font-size: 22px;
+}
+
+.loading-content p {
+  margin: 0;
+
+  color: #71809a;
+
+  font-size: 12px;
+}
+
+.loading-spinner {
+  width: 34px;
+  height: 34px;
+
+  margin: 0 auto;
+
+  border: 3px solid rgba(148, 163, 184, 0.16);
+
+  border-top-color: #22d3ee;
+
+  border-right-color: #4f46e5;
+
+  border-radius: 50%;
+
+  animation: dashboard-spinner 0.8s linear infinite;
+}
+
+@keyframes dashboard-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+  .analysis-top-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .roadmap-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 780px) {
+  .dashboard-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+    padding: 18px 5%;
+  }
+
+  .dashboard-actions {
+    width: 100%;
+
+    overflow-x: auto;
+
+    padding-bottom: 3px;
+  }
+
+  .dashboard-actions .secondary-button {
+    white-space: nowrap;
+  }
+
+  .analysis-container {
+    width: 92%;
+
+    padding-top: 40px;
+  }
+
+  .analysis-top-grid,
+  .analysis-two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .analysis-start-card {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .analyze-button {
+    width: 100%;
+  }
+
+  .roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@media (max-width: 520px) {
+  .dashboard-header h1 {
+    font-size: 19px;
+  }
+
+  .dashboard-header p {
+    font-size: 11px;
+  }
+
+  .analysis-intro h2 {
+    font-size: 32px;
+  }
+
+  .analysis-intro > p:not(.eyebrow) {
+    font-size: 13px;
+  }
+
+  .analysis-card,
+  .analysis-panel {
+    padding: 20px;
+  }
+
+  .skill-gap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .roadmap-heading {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .roadmap-duration {
+    align-self: flex-start;
+  }
+}
+
+/* =========================================================
+   CURSOR / TEXT SELECTION FIX
+   ========================================================= */
+
+.dashboard-page {
+  cursor: default;
+}
+
+/* Normal dashboard text should not behave like an input */
+.dashboard-page h1,
+.dashboard-page h2,
+.dashboard-page h3,
+.dashboard-page h4,
+.dashboard-page h5,
+.dashboard-page h6,
+.dashboard-page p,
+.dashboard-page span,
+.dashboard-page strong,
+.dashboard-page div {
+  cursor: default;
+}
+
+/* Buttons should show the pointer */
+.dashboard-page button,
+.dashboard-page .primary-button,
+.dashboard-page .secondary-button {
+  cursor: pointer;
+}
+
+/* Form fields retain normal text cursor */
+.dashboard-page input,
+.dashboard-page textarea,
+.dashboard-page select {
+  cursor: default;
+}
+
+/* Disabled buttons */
+.dashboard-page button:disabled {
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   CAREERCOMPASS AI — DARK DASHBOARD THEME
+   Add this at the VERY END of Dashboard.css
+========================================================= */
+
+/* Main dashboard */
+.dashboard-page {
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(79, 70, 229, 0.14),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(6, 182, 212, 0.08),
+      transparent 35%
+    ),
+    #020817 !important;
+
+  color: #f8fafc;
+}
+
+/* Header */
+.dashboard-header {
+  background: rgba(3, 7, 24, 0.95) !important;
+  border-bottom: 1px solid #1e293b !important;
+}
+
+.dashboard-header h1 {
+  color: #f8fafc !important;
+}
+
+.dashboard-header p {
+  color: #64748b !important;
+}
+
+/* Header buttons */
+.secondary-button,
+.logout-button {
+  background: #0f172a !important;
+  border: 1px solid #243247 !important;
+  color: #cbd5e1 !important;
+}
+
+.secondary-button:hover,
+.logout-button:hover {
+  background: #172033 !important;
+  border-color: #334155 !important;
+}
+
+/* Main text */
+.analysis-intro h2 {
+  color: #f8fafc !important;
+}
+
+.analysis-intro > p:last-child {
+  color: #7f8da5 !important;
+}
+
+.eyebrow {
+  color: #22d3ee !important;
+}
+
+/* Start analysis */
+.analysis-start-card {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(15, 23, 42, 0.96),
+      rgba(7, 16, 31, 0.96)
+    ) !important;
+
+  border: 1px solid #1e293b !important;
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.25) !important;
+}
+
+.analysis-start-card h3 {
+  color: #f8fafc !important;
+}
+
+.analysis-start-card p {
+  color: #7f8da5 !important;
+}
+
+/* Analysis cards */
+.analysis-card {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(15, 23, 42, 0.97),
+      rgba(8, 16, 32, 0.96)
+    ) !important;
+
+  border: 1px solid #1e293b !important;
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.2) !important;
+}
+
+.card-label {
+  color: #7f8da5 !important;
+}
+
+.analysis-card h3 {
+  color: #f8fafc !important;
+}
+
+.card-description {
+  color: #64748b !important;
+}
+
+.metric-row span {
+  color: #94a3b8 !important;
+}
+
+.metric-row strong {
+  color: #f8fafc !important;
+}
+
+/* Progress bars */
+.progress-track {
+  background: #1e293b !important;
+}
+
+.progress-fill.blue {
+  background: linear-gradient(
+    90deg,
+    #4f46e5,
+    #06b6d4
+  ) !important;
+}
+
+.progress-fill.orange {
+  background: linear-gradient(
+    90deg,
+    #f97316,
+    #f59e0b
+  ) !important;
+}
+
+/* Panels */
+.analysis-panel {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(15, 23, 42, 0.97),
+      rgba(8, 16, 32, 0.96)
+    ) !important;
+
+  border: 1px solid #1e293b !important;
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.2) !important;
+}
+
+.analysis-panel h3 {
+  color: #f8fafc !important;
+}
+
+.panel-description {
+  color: #64748b !important;
+}
+
+/* Career list */
+.career-item-header span {
+  color: #cbd5e1 !important;
+}
+
+.career-item-header strong {
+  color: #f8fafc !important;
+}
+
+/* Roadmap */
+.roadmap-duration {
+  background: rgba(34, 211, 238, 0.08) !important;
+  color: #22d3ee !important;
+  border: 1px solid rgba(34, 211, 238, 0.25);
+}
+
+.roadmap-month {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(15, 23, 42, 0.9),
+      rgba(8, 16, 32, 0.9)
+    ) !important;
+
+  border: 1px solid #1e293b !important;
+}
+
+.roadmap-month h4 {
+  color: #22d3ee !important;
+}
+
+.roadmap-skill {
+  background: #0f172a !important;
+  border: 1px solid #263449 !important;
+  color: #cbd5e1 !important;
+}
+
+.roadmap-skill strong {
+  color: #f8fafc !important;
+}
+
+.roadmap-skill span {
+  color: #64748b !important;
+}
+
+/* Re-analyze */
+.reanalyze-container .secondary-button {
+  background: #0f172a !important;
+  color: #cbd5e1 !important;
+  border-color: #263449 !important;
+}
+
+.reanalyze-container .secondary-button:hover {
+  background: #172033 !important;
+  border-color: #22d3ee !important;
+  color: #67e8f9 !important;
+}
+
+/* Skill gaps */
+.skill-gap {
+  background: rgba(239, 68, 68, 0.08) !important;
+  border-color: rgba(239, 68, 68, 0.22) !important;
+  color: #fca5a5 !important;
+}
+
+.skill-gap-name {
+  color: #fca5a5 !important;
+}
+
+.skill-gap-details {
+  color: #f87171 !important;
+}
+
+/* Factors */
+.positive-factor {
+  background: rgba(16, 185, 129, 0.08) !important;
+  border-color: rgba(16, 185, 129, 0.2) !important;
+  color: #6ee7b7 !important;
+}
+
+.positive-factor span {
+  color: #34d399 !important;
+}
+
+.negative-factor {
+  background: rgba(239, 68, 68, 0.08) !important;
+  border-color: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+}
+
+.negative-factor span {
+  color: #f87171 !important;
+}
+
+/* Resume section */
+.resume-upload-container {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(10, 20, 38, 0.96),
+      rgba(7, 16, 31, 0.92)
+    ) !important;
+
+  border-color: rgba(34, 211, 238, 0.55) !important;
+}
+
+.resume-upload-text strong {
+  color: #f8fafc !important;
+}
+
+.resume-upload-text span {
+  color: #7f8da5 !important;
+}
+
+.selected-file {
+  color: #cbd5e1 !important;
+}
+
+.no-file {
+  color: #64748b !important;
+}
+
+.resume-select-button {
+  background: transparent !important;
+  color: #60a5fa !important;
+  border-color: #2563eb !important;
+}
+
+.resume-select-button:hover {
+  background: rgba(37, 99, 235, 0.1) !important;
+  border-color: #22d3ee !important;
+  color: #67e8f9 !important;
+}
+
+/* Resume messages */
+.resume-section .success-message {
+  background: rgba(16, 185, 129, 0.08) !important;
+  border-color: rgba(16, 185, 129, 0.28) !important;
+  color: #6ee7b7 !important;
+}
+
+.resume-section .error-message {
+  background: rgba(239, 68, 68, 0.08) !important;
+  border-color: rgba(239, 68, 68, 0.28) !important;
+  color: #fca5a5 !important;
+}
+
+/* Error */
+.error-message {
+  background: rgba(239, 68, 68, 0.08) !important;
+  border-color: rgba(239, 68, 68, 0.25) !important;
+  color: #fca5a5 !important;
+}
+
+/* Prevent accidental text caret/selection feeling */
+.dashboard-page {
+  caret-color: transparent;
+}
+
+.dashboard-page input,
+.dashboard-page textarea,
+.dashboard-page select {
+  caret-color: #22d3ee;
+}
